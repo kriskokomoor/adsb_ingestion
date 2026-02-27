@@ -1,0 +1,36 @@
+services:
+#   readsb:
+#     build:
+#       context: ./readsb
+#       dockerfile: Dockerfile
+#     container_name: adsb-readsb
+#     restart: unless-stopped
+#     healthcheck:
+#       test: ["CMD", "pgrep", "readsb"]
+#       interval: 30s
+#       timeout: 10s
+#       retries: 3
+# #     devices:
+# #       - /dev/bus/usb:/dev/bus/usb
+# #     ports:
+# #       - "30003:30003"
+# #       - "30005:30005"
+#     extra_hosts:
+#       - "host.docker.internal:host-gateway"
+  persist:
+    build:
+      context: ./persist
+      dockerfile: Dockerfile
+    container_name: adsb-persist
+    command:
+    - python
+    - -u
+    - /app/ingest/persist_adsb.py
+    image: python:3.12.10
+    restart: unless-stopped
+    volumes:
+    - .:/app
+    - /home/kokomk/data/adsb:/home/kokomk/data/adsb
+    working_dir: /app
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
